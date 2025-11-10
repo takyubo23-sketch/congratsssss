@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🎉 Congratulations 🎈</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #1a1a1a;
+            color: white;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+        .message {
+            font-size: 24px;
+            margin-top: 20vh;
+        }
+        .emoji {
+            font-size: 32px;
+            position: absolute;
+            animation: floatUp 5s linear forwards;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh); opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateY(-100px); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="message">
+    🎊 Congratulations! 🎊<br>
+    All your hard work paid off.<br>
+    Wishing you all the best in your next step.<br>
+    -Vince
+</div>
+
+<script>
+    const emojis = ["🎉", "🎈", "✨", "🎊", "💥", "🔥"];
+
+    function createEmoji() {
+        const emoji = document.createElement("div");
+        emoji.classList.add("emoji");
+        emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        emoji.style.left = Math.random() * window.innerWidth + "px";
+        emoji.style.fontSize = 20 + Math.random() * 40 + "px";
+        document.body.appendChild(emoji);
+        setTimeout(() => { emoji.remove(); }, 5000);
+    }
+
+    setInterval(createEmoji, 150);
+</script>
+
+</body>
+</html>
